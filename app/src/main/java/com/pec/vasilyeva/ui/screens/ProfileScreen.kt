@@ -7,13 +7,16 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Color as ComposeColor
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontFamily
@@ -26,6 +29,9 @@ import com.pec.vasilyeva.ui.theme.*
 import com.pec.vasilyeva.ui.utils.QRGenerator
 import com.pec.vasilyeva.ui.viewmodels.StudentViewModel
 
+import androidx.compose.ui.platform.LocalContext
+import com.pec.vasilyeva.ui.utils.ImageUtils
+
 @Composable
 fun ProfileScreen(
     viewModel: StudentViewModel,
@@ -34,7 +40,7 @@ fun ProfileScreen(
     onLogout: () -> Unit
 ) {
     val student by viewModel.currentStudent.collectAsState()
-    val localAvatarUri by viewModel.localAvatarUri.collectAsState()
+    val context = LocalContext.current
     
     // Auto-navigate on logout
     LaunchedEffect(student) {
@@ -42,15 +48,11 @@ fun ProfileScreen(
             onLogout()
         }
     }
-    
-    val launcher = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.PickVisualMedia()
-    ) { uri ->
-        uri?.let { viewModel.updateAvatar(it.toString()) }
-    }
 
     val qrBitmap = remember(student) {
-        student?.let { QRGenerator.generateQRCode(it.id) }
+        student?.let { s ->
+            QRGenerator.generateQRCode(s.id, qrColor = android.graphics.Color.WHITE) 
+        }
     }
 
     Box(
@@ -58,205 +60,232 @@ fun ProfileScreen(
             .fillMaxSize()
             .background(AppGradient)
     ) {
+        val mainScrollState = rememberScrollState()
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(horizontal = 24.dp, vertical = 8.dp),
+                .verticalScroll(mainScrollState),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Spacer(modifier = Modifier.height(20.dp))
-
-            // Main Panel with Integrated Header anchor
-            Box(
+            // Header (Tab) - Move to very top
+            Surface(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .weight(1f, fill = false),
-                contentAlignment = Alignment.TopCenter
+                    .height(110.dp)
+                    .zIndex(2f),
+                color = ComposeColor(0xFFFDB4C8), // Softer Pink
+                shape = RoundedCornerShape(bottomStart = 50.dp, bottomEnd = 50.dp),
+                border = androidx.compose.foundation.BorderStroke(3.dp, ComposeColor.White)
             ) {
-                // Header (Anchor/Tab)
-                Surface(
-                    modifier = Modifier
-                        .offset(y = (-10).dp)
-                        .zIndex(2f),
-                    color = PinkMain,
-                    shape = RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp)
-                ) {
+                Box(contentAlignment = Alignment.Center) {
                     Text(
                         text = "П Р О Ф И Л Ь",
                         color = Black,
                         fontFamily = FontFamily.Monospace,
-                        fontSize = 18.sp,
+                        fontSize = 32.sp,
                         fontWeight = FontWeight.Bold,
-                        modifier = Modifier.padding(horizontal = 32.dp, vertical = 4.dp)
+                        letterSpacing = 1.sp
                     )
                 }
+            }
 
-                // Main Card
-                Card(
-                    modifier = Modifier.fillMaxWidth().zIndex(1f),
-                    shape = RoundedCornerShape(32.dp),
-                    colors = CardDefaults.cardColors(containerColor = White.copy(alpha = 0.95f)),
-                    elevation = CardDefaults.cardElevation(defaultElevation = 12.dp)
+            // Attached Card - Negative offset, top corners flat
+            Card(
+                modifier = Modifier
+                    .fillMaxWidth(0.9f) // Slightly wider for better space
+                    .offset(y = (-25).dp)
+                    .zIndex(1f),
+                shape = RoundedCornerShape(bottomStart = 40.dp, bottomEnd = 40.dp),
+                colors = CardDefaults.cardColors(containerColor = ComposeColor.White.copy(alpha = 0.95f)),
+                elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
+            ) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 16.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally
                 ) {
-                    Column(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalAlignment = Alignment.CenterHorizontally
-                    ) {
-                        student?.let { s ->
-                            Spacer(modifier = Modifier.height(24.dp))
-                            
-                            // Avatar
-                            val displayAvatar = localAvatarUri ?: "https://cataas.com/cat"
-                            Image(
-                                painter = rememberAsyncImagePainter(displayAvatar),
-                                contentDescription = "Profile Photo",
-                                modifier = Modifier
-                                    .size(130.dp)
-                                    .clip(RoundedCornerShape(65.dp))
-                                    .border(3.dp, PinkMain, RoundedCornerShape(65.dp)),
-                                contentScale = ContentScale.Crop
-                            )
+                    student?.let { s ->
+                        Spacer(modifier = Modifier.height(30.dp)) // Extra space for the overlap
+                        
+                        // Avatar
+                        val decodedAvatar = remember(s.avatarBase64) {
+                            ImageUtils.decodeBase64(s.avatarBase64)
+                        }
+                        val displayAvatar = decodedAvatar ?: "https://cataas.com/cat"
+                        
+                        Image(
+                            painter = rememberAsyncImagePainter(displayAvatar),
+                            contentDescription = "Profile Photo",
+                            modifier = Modifier
+                                .size(140.dp)
+                                .clip(CircleShape)
+                                .border(3.dp, PinkMain, CircleShape),
+                            contentScale = ContentScale.Crop
+                        )
 
-                            Spacer(modifier = Modifier.height(8.dp))
+                        Spacer(modifier = Modifier.height(12.dp))
 
-                            // Name
-                            val nameParts = s.fullName.split(" ")
-                            val displayName = if (nameParts.size >= 2) "${nameParts[0]} ${nameParts[1]}" else s.fullName
-                            
-                            Text(
-                                text = displayName,
-                                fontSize = 22.sp,
-                                fontWeight = FontWeight.Bold,
-                                fontFamily = FontFamily.Monospace,
-                                textAlign = androidx.compose.ui.text.style.TextAlign.Center,
-                                modifier = Modifier.padding(horizontal = 16.dp)
-                            )
+                        // Name (First + Last only)
+                        val nameParts = s.fullName.split(" ")
+                        val displayName = if (nameParts.size >= 2) "${nameParts[0]} ${nameParts[1]}" else s.fullName
+                        
+                        Text(
+                            text = displayName,
+                            fontSize = 24.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = Black,
+                            textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                            fontFamily = FontFamily.Monospace
+                        )
 
-                            Spacer(modifier = Modifier.height(12.dp))
+                        Spacer(modifier = Modifier.height(16.dp))
 
-                            // Info Rows
-                            Column(modifier = Modifier.padding(horizontal = 20.dp)) {
-                                CompactInfoRow("группа", s.specialty)
-                                Spacer(modifier = Modifier.height(6.dp))
-                                CompactInfoRow("орг.", s.organization)
-                                Spacer(modifier = Modifier.height(6.dp))
-                                CompactInfoRow("курс", "${s.course} курс")
-                            }
+                        // Info Fields - More compact
+                        InfoFieldRow("группа", "ИСП.23А")
+                        Spacer(modifier = Modifier.height(8.dp))
+                        InfoFieldRow("орг.", s.organization)
+                        Spacer(modifier = Modifier.height(8.dp))
+                        InfoFieldRow("курс", "${s.course} курс")
 
-                            Spacer(modifier = Modifier.height(12.dp))
+                        Spacer(modifier = Modifier.height(12.dp))
 
-                            // Larger QR Code
-                            qrBitmap?.let {
-                                Box(
-                                    modifier = Modifier
-                                        .size(180.dp)
-                                        .background(White, RoundedCornerShape(12.dp))
-                                        .padding(8.dp)
-                                ) {
-                                    Image(
-                                        bitmap = it.asImageBitmap(),
-                                        contentDescription = "QR Code",
-                                        modifier = Modifier.fillMaxSize()
-                                    )
-                                }
-                            }
-
-                            Spacer(modifier = Modifier.height(16.dp))
-
-                            // Bottom Wrap (Footer)
+                        // QR Code (White on tint)
+                        qrBitmap?.let {
                             Box(
                                 modifier = Modifier
-                                    .fillMaxWidth()
-                                    .background(PinkMain)
-                                    .padding(vertical = 12.dp),
-                                contentAlignment = Alignment.Center
+                                    .size(140.dp)
+                                    .background(ComposeColor(0xFFFFC0CB).copy(alpha = 0.3f), RoundedCornerShape(12.dp))
+                                    .padding(8.dp)
                             ) {
-                                Button(
-                                    onClick = { 
-                                        launcher.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
-                                    },
-                                    shape = RoundedCornerShape(24.dp),
-                                    colors = ButtonDefaults.buttonColors(containerColor = PinkLight),
-                                    modifier = Modifier
-                                        .fillMaxWidth(0.9f)
-                                        .height(48.dp),
-                                    contentPadding = PaddingValues(0.dp)
-                                ) {
-                                    Text(
-                                        "изменить аватар",
-                                        color = Black,
-                                        fontSize = 18.sp,
-                                        fontFamily = FontFamily.Monospace,
-                                        fontWeight = FontWeight.Bold
-                                    )
-                                }
+                                Image(
+                                    bitmap = it.asImageBitmap(),
+                                    contentDescription = "QR Code",
+                                    modifier = Modifier.fillMaxSize(),
+                                    contentScale = ContentScale.Fit
+                                )
                             }
                         }
+
+                        Spacer(modifier = Modifier.height(16.dp))
+
+                        Spacer(modifier = Modifier.height(16.dp))
+
+                        // Change Avatar Button
+                        Button(
+                            onClick = onNavigateToAvatar,
+                            modifier = Modifier
+                                .fillMaxWidth(0.9f)
+                                .height(50.dp),
+                            shape = RoundedCornerShape(25.dp),
+                            colors = ButtonDefaults.buttonColors(containerColor = ComposeColor.Transparent),
+                            contentPadding = PaddingValues(0.dp)
+                        ) {
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxSize()
+                                    .background(ButtonGradient),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Text(
+                                    "ИЗМЕНИТЬ АВАТАР", 
+                                    color = Black, 
+                                    fontSize = 18.sp, 
+                                    fontFamily = FontFamily.Monospace,
+                                    fontWeight = FontWeight.Bold
+                                )
+                            }
+                        }
+
+                        Spacer(modifier = Modifier.height(16.dp))
+
+                        // Schedule Button
+                        Button(
+                            onClick = onNavigateToSchedule,
+                            modifier = Modifier
+                                .fillMaxWidth(0.9f)
+                                .height(50.dp),
+                            shape = RoundedCornerShape(25.dp),
+                            colors = ButtonDefaults.buttonColors(containerColor = ComposeColor.Transparent),
+                            contentPadding = PaddingValues(0.dp)
+                        ) {
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxSize()
+                                    .background(ButtonGradient),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Text(
+                                    "РАСПИСАНИЕ", 
+                                    color = Black, 
+                                    fontSize = 18.sp, 
+                                    fontFamily = FontFamily.Monospace,
+                                    fontWeight = FontWeight.Bold
+                                )
+                            }
+                        }
+
+                        Spacer(modifier = Modifier.height(20.dp))
                     }
                 }
             }
 
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(16.dp))
 
-            // Logout & Schedule Buttons
+            // Logout - Moved outside the card
             TextButton(
-                onClick = { viewModel.logout() },
+                onClick = onLogout,
                 contentPadding = PaddingValues(0.dp)
             ) {
                 Text(
-                    text = "ВЫЙТИ ИЗ АККАУНТА",
-                    color = Black,
-                    fontSize = 16.sp,
+                    "ВЫЙТИ ИЗ АККАУНТА",
+                    color = Black.copy(alpha = 0.5f),
                     fontFamily = FontFamily.Monospace,
-                    textDecoration = androidx.compose.ui.text.style.TextDecoration.Underline,
-                    fontWeight = FontWeight.Bold
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 14.sp,
+                    textDecoration = androidx.compose.ui.text.style.TextDecoration.Underline
                 )
             }
             
-            TextButton(
-                onClick = onNavigateToSchedule,
-                contentPadding = PaddingValues(0.dp)
-            ) {
-                Text(
-                    "РАСПИСАНИЕ ЗВОНКОВ", 
-                    color = Black, 
-                    fontSize = 13.sp, 
-                    fontFamily = FontFamily.Monospace,
-                    fontWeight = FontWeight.Bold
-                )
-            }
+            Spacer(modifier = Modifier.height(20.dp))
+            
         }
     }
 }
 
 @Composable
-fun CompactInfoRow(label: String, value: String) {
+fun InfoFieldRow(label: String, value: String) {
     Surface(
-        modifier = Modifier.fillMaxWidth().heightIn(min = 32.dp),
-        shape = RoundedCornerShape(16.dp),
-        color = White.copy(alpha = 0.7f),
-        border = androidx.compose.foundation.BorderStroke(1.dp, PinkLight.copy(alpha = 0.5f))
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(55.dp)
+            .padding(vertical = 4.dp),
+        shape = RoundedCornerShape(20.dp),
+        color = ComposeColor.White.copy(alpha = 0.5f),
+        border = androidx.compose.foundation.BorderStroke(1.5.dp, PinkMain.copy(alpha = 0.4f))
     ) {
         Row(
-            modifier = Modifier.padding(horizontal = 14.dp, vertical = 4.dp),
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(horizontal = 20.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
             Text(
-                text = label, 
+                label.uppercase(), 
+                color = PinkDark, 
+                fontSize = 12.sp, 
                 fontWeight = FontWeight.Bold, 
-                fontFamily = FontFamily.Monospace,
-                color = PinkDark,
-                fontSize = 12.sp
+                fontFamily = FontFamily.Monospace
             )
             Text(
-                text = value,
+                value, 
+                color = Black, 
+                fontSize = 14.sp, 
+                fontWeight = FontWeight.Bold, 
                 fontFamily = FontFamily.Monospace,
                 textAlign = androidx.compose.ui.text.style.TextAlign.End,
-                fontWeight = FontWeight.Bold,
-                color = Black,
-                fontSize = 12.sp,
-                modifier = Modifier.weight(1f).padding(start = 10.dp)
+                modifier = Modifier.weight(1f).padding(start = 12.dp)
             )
         }
     }

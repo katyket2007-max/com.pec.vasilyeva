@@ -40,7 +40,7 @@ class MainActivity : ComponentActivity() {
                         )
                     }
                     composable("avatar") {
-                        AvatarScreen { navController.popBackStack() }
+                        AvatarScreen(viewModel = viewModel) { navController.popBackStack() }
                     }
                     composable("schedule") {
                         ScheduleScreen { navController.popBackStack() }

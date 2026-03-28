@@ -7,10 +7,15 @@ color purple_700
 color teal_200
 color teal_700
 color white
-drawable college_building
-drawable college_logo
+drawable app_icon
+drawable avatar_dog
+drawable avatar_girl_1
+drawable avatar_girl_2
+drawable bg_qr
+drawable ic_college_logo
 drawable ic_launcher_background
 drawable ic_launcher_foreground
+drawable ic_logo
 mipmap ic_launcher
 mipmap ic_launcher_round
 string app_name

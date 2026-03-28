@@ -1,74 +1,94 @@
 [
     {
-        "merged": "com.pec.vasilyeva.app-debug-3:/mipmap-xxhdpi_ic_launcher.webp.flat",
-        "source": "com.pec.vasilyeva.app-main-5:/mipmap-xxhdpi/ic_launcher.webp"
+        "merged": "com.pec.vasilyeva.app-debug-4:/mipmap-mdpi_ic_launcher.webp.flat",
+        "source": "com.pec.vasilyeva.app-main-6:/mipmap-mdpi/ic_launcher.webp"
     },
     {
-        "merged": "com.pec.vasilyeva.app-debug-3:/mipmap-anydpi_ic_launcher.xml.flat",
-        "source": "com.pec.vasilyeva.app-main-5:/mipmap-anydpi/ic_launcher.xml"
+        "merged": "com.pec.vasilyeva.app-debug-4:/drawable_ic_launcher_foreground.xml.flat",
+        "source": "com.pec.vasilyeva.app-main-6:/drawable/ic_launcher_foreground.xml"
     },
     {
-        "merged": "com.pec.vasilyeva.app-debug-3:/mipmap-hdpi_ic_launcher_round.webp.flat",
-        "source": "com.pec.vasilyeva.app-main-5:/mipmap-hdpi/ic_launcher_round.webp"
+        "merged": "com.pec.vasilyeva.app-debug-4:/xml_data_extraction_rules.xml.flat",
+        "source": "com.pec.vasilyeva.app-main-6:/xml/data_extraction_rules.xml"
     },
     {
-        "merged": "com.pec.vasilyeva.app-debug-3:/mipmap-anydpi_ic_launcher_round.xml.flat",
-        "source": "com.pec.vasilyeva.app-main-5:/mipmap-anydpi/ic_launcher_round.xml"
+        "merged": "com.pec.vasilyeva.app-debug-4:/mipmap-xhdpi_ic_launcher.webp.flat",
+        "source": "com.pec.vasilyeva.app-main-6:/mipmap-xhdpi/ic_launcher.webp"
     },
     {
-        "merged": "com.pec.vasilyeva.app-debug-3:/drawable_college_logo.png.flat",
-        "source": "com.pec.vasilyeva.app-main-5:/drawable/college_logo.png"
+        "merged": "com.pec.vasilyeva.app-debug-4:/mipmap-hdpi_ic_launcher_round.webp.flat",
+        "source": "com.pec.vasilyeva.app-main-6:/mipmap-hdpi/ic_launcher_round.webp"
     },
     {
-        "merged": "com.pec.vasilyeva.app-debug-3:/xml_backup_rules.xml.flat",
-        "source": "com.pec.vasilyeva.app-main-5:/xml/backup_rules.xml"
+        "merged": "com.pec.vasilyeva.app-debug-4:/drawable_avatar_dog.png.flat",
+        "source": "com.pec.vasilyeva.app-main-6:/drawable/avatar_dog.png"
     },
     {
-        "merged": "com.pec.vasilyeva.app-debug-3:/mipmap-xxxhdpi_ic_launcher.webp.flat",
-        "source": "com.pec.vasilyeva.app-main-5:/mipmap-xxxhdpi/ic_launcher.webp"
+        "merged": "com.pec.vasilyeva.app-debug-4:/drawable_ic_launcher_background.xml.flat",
+        "source": "com.pec.vasilyeva.app-main-6:/drawable/ic_launcher_background.xml"
     },
     {
-        "merged": "com.pec.vasilyeva.app-debug-3:/mipmap-xxxhdpi_ic_launcher_round.webp.flat",
-        "source": "com.pec.vasilyeva.app-main-5:/mipmap-xxxhdpi/ic_launcher_round.webp"
+        "merged": "com.pec.vasilyeva.app-debug-4:/drawable_ic_logo.png.flat",
+        "source": "com.pec.vasilyeva.app-main-6:/drawable/ic_logo.png"
     },
     {
-        "merged": "com.pec.vasilyeva.app-debug-3:/drawable_college_building.png.flat",
-        "source": "com.pec.vasilyeva.app-main-5:/drawable/college_building.png"
+        "merged": "com.pec.vasilyeva.app-debug-4:/mipmap-anydpi_ic_launcher_round.xml.flat",
+        "source": "com.pec.vasilyeva.app-main-6:/mipmap-anydpi/ic_launcher_round.xml"
     },
     {
-        "merged": "com.pec.vasilyeva.app-debug-3:/mipmap-xhdpi_ic_launcher.webp.flat",
-        "source": "com.pec.vasilyeva.app-main-5:/mipmap-xhdpi/ic_launcher.webp"
+        "merged": "com.pec.vasilyeva.app-debug-4:/mipmap-xxxhdpi_ic_launcher.webp.flat",
+        "source": "com.pec.vasilyeva.app-main-6:/mipmap-xxxhdpi/ic_launcher.webp"
     },
     {
-        "merged": "com.pec.vasilyeva.app-debug-3:/mipmap-mdpi_ic_launcher_round.webp.flat",
-        "source": "com.pec.vasilyeva.app-main-5:/mipmap-mdpi/ic_launcher_round.webp"
+        "merged": "com.pec.vasilyeva.app-debug-4:/mipmap-anydpi_ic_launcher.xml.flat",
+        "source": "com.pec.vasilyeva.app-main-6:/mipmap-anydpi/ic_launcher.xml"
     },
     {
-        "merged": "com.pec.vasilyeva.app-debug-3:/xml_data_extraction_rules.xml.flat",
-        "source": "com.pec.vasilyeva.app-main-5:/xml/data_extraction_rules.xml"
+        "merged": "com.pec.vasilyeva.app-debug-4:/mipmap-xhdpi_ic_launcher_round.webp.flat",
+        "source": "com.pec.vasilyeva.app-main-6:/mipmap-xhdpi/ic_launcher_round.webp"
     },
     {
-        "merged": "com.pec.vasilyeva.app-debug-3:/mipmap-xxhdpi_ic_launcher_round.webp.flat",
-        "source": "com.pec.vasilyeva.app-main-5:/mipmap-xxhdpi/ic_launcher_round.webp"
+        "merged": "com.pec.vasilyeva.app-debug-4:/mipmap-hdpi_ic_launcher.webp.flat",
+        "source": "com.pec.vasilyeva.app-main-6:/mipmap-hdpi/ic_launcher.webp"
     },
     {
-        "merged": "com.pec.vasilyeva.app-debug-3:/mipmap-mdpi_ic_launcher.webp.flat",
-        "source": "com.pec.vasilyeva.app-main-5:/mipmap-mdpi/ic_launcher.webp"
+        "merged": "com.pec.vasilyeva.app-debug-4:/mipmap-xxxhdpi_ic_launcher_round.webp.flat",
+        "source": "com.pec.vasilyeva.app-main-6:/mipmap-xxxhdpi/ic_launcher_round.webp"
     },
     {
-        "merged": "com.pec.vasilyeva.app-debug-3:/mipmap-hdpi_ic_launcher.webp.flat",
-        "source": "com.pec.vasilyeva.app-main-5:/mipmap-hdpi/ic_launcher.webp"
+        "merged": "com.pec.vasilyeva.app-debug-4:/mipmap-mdpi_ic_launcher_round.webp.flat",
+        "source": "com.pec.vasilyeva.app-main-6:/mipmap-mdpi/ic_launcher_round.webp"
     },
     {
-        "merged": "com.pec.vasilyeva.app-debug-3:/mipmap-xhdpi_ic_launcher_round.webp.flat",
-        "source": "com.pec.vasilyeva.app-main-5:/mipmap-xhdpi/ic_launcher_round.webp"
+        "merged": "com.pec.vasilyeva.app-debug-4:/mipmap-xxhdpi_ic_launcher_round.webp.flat",
+        "source": "com.pec.vasilyeva.app-main-6:/mipmap-xxhdpi/ic_launcher_round.webp"
     },
     {
-        "merged": "com.pec.vasilyeva.app-debug-3:/drawable_ic_launcher_background.xml.flat",
-        "source": "com.pec.vasilyeva.app-main-5:/drawable/ic_launcher_background.xml"
+        "merged": "com.pec.vasilyeva.app-debug-4:/drawable_avatar_girl_1.png.flat",
+        "source": "com.pec.vasilyeva.app-main-6:/drawable/avatar_girl_1.png"
     },
     {
-        "merged": "com.pec.vasilyeva.app-debug-3:/drawable_ic_launcher_foreground.xml.flat",
-        "source": "com.pec.vasilyeva.app-main-5:/drawable/ic_launcher_foreground.xml"
+        "merged": "com.pec.vasilyeva.app-debug-4:/xml_backup_rules.xml.flat",
+        "source": "com.pec.vasilyeva.app-main-6:/xml/backup_rules.xml"
+    },
+    {
+        "merged": "com.pec.vasilyeva.app-debug-4:/drawable_avatar_girl_2.png.flat",
+        "source": "com.pec.vasilyeva.app-main-6:/drawable/avatar_girl_2.png"
+    },
+    {
+        "merged": "com.pec.vasilyeva.app-debug-4:/drawable_app_icon.png.flat",
+        "source": "com.pec.vasilyeva.app-main-6:/drawable/app_icon.png"
+    },
+    {
+        "merged": "com.pec.vasilyeva.app-debug-4:/drawable_bg_qr.png.flat",
+        "source": "com.pec.vasilyeva.app-main-6:/drawable/bg_qr.png"
+    },
+    {
+        "merged": "com.pec.vasilyeva.app-debug-4:/mipmap-xxhdpi_ic_launcher.webp.flat",
+        "source": "com.pec.vasilyeva.app-main-6:/mipmap-xxhdpi/ic_launcher.webp"
+    },
+    {
+        "merged": "com.pec.vasilyeva.app-debug-4:/drawable_ic_college_logo.png.flat",
+        "source": "com.pec.vasilyeva.app-main-6:/drawable/ic_college_logo.png"
     }
 ]

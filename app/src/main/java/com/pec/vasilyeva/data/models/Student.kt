@@ -11,5 +11,7 @@ data class Student(
     val issueDate: String,
     val specialty: String,
     val course: String,
-    val hash: String? = null
+    val hash: String? = null,
+    @SerializedName("avatar_base64")
+    val avatarBase64: String? = null
 )
