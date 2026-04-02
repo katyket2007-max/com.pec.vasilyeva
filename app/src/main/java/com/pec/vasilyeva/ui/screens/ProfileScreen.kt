@@ -49,9 +49,9 @@ fun ProfileScreen(
         }
     }
 
-    val qrBitmap = remember(student) {
+    val qrBitmap = remember(student?.id, student?.hash) {
         student?.let { s ->
-            QRGenerator.generateQRCode(s.id, qrColor = android.graphics.Color.WHITE) 
+            QRGenerator.generateQRCode(s.hash ?: s.id, qrColor = android.graphics.Color.WHITE) 
         }
     }
 

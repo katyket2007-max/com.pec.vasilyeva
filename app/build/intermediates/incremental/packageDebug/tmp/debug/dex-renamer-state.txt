@@ -1,4 +1,4 @@
-#Sat Mar 28 00:36:58 MSK 2026
+#Thu Apr 02 17:24:47 MSK 2026
 base.0=C\:\\AndroidStudioProjects\\DigitalStudentTicker\\app\\build\\intermediates\\dex\\debug\\mergeExtDexDebug\\classes.dex
 base.1=C\:\\AndroidStudioProjects\\DigitalStudentTicker\\app\\build\\intermediates\\dex\\debug\\mergeProjectDexDebug\\0\\classes.dex
 base.2=C\:\\AndroidStudioProjects\\DigitalStudentTicker\\app\\build\\intermediates\\dex\\debug\\mergeProjectDexDebug\\10\\classes.dex
